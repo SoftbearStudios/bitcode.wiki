@@ -5,7 +5,7 @@
 ### Panics
 
 `bitcode` should only panic due to programmer error or resource exhaustion, for example:
-- Making `PartialEq` or `Ord` panic.
+- Making `PartialEq`, `Ord`, or `Hash` panic.
 - Using [`serde` features that `bitcode` does not support](https://github.com/SoftbearStudios/bitcode/wiki/Serde#unsupported-features).
 - Running out of memory, assuming the allocator doesn't simply abort the process
 
@@ -33,11 +33,11 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 ### Memory leaks
 
-`bitcode` should not leak memory, except in the case of [panics](#panics).
+`bitcode` should not leak memory, except in the case of very specific panics (`PartialEq`, `Ord`, `Hash` panicking in `bitcode::Decode`).
 
 ### Non-termination
 
-`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, etc. terminate
+`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, `Hash`, etc. terminate
 
 ## Fuzzing
 
