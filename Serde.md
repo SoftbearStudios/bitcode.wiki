@@ -10,5 +10,6 @@ slightly larger output, and (by extension) is not compatible with the native
 - Types like `serde_json::Value`, which internally serialize different types (numbers, arrays, etc.) without a normal enum discriminant.
 
 ## Compatibility notes
-- The `serde` version omits the `flowinfo` and `scope_id` fields of `std::net::SocketAddrV6`, but native `bitcode`
+- The `serde` version omits the `flowinfo` and `scope_id` fields of `std::net::SocketAddrV6`, but the `derive` version
 keeps them.
+- The `serde` version supports recursive types, but the `derive` version does not.
