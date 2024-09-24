@@ -31,6 +31,10 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 `bitcode` does not handle allocation errors that do occur.
 
+### Memory leaks
+
+`bitcode` should not leak memory, except in the case of a panic.
+
 ### Non-termination
 
 `bitcode` functions should always terminate, provided `PartialEq`, `Ord`, etc. terminate
