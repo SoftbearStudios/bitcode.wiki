@@ -7,7 +7,7 @@
 `bitcode` should only panic due to programmer error or resource exhaustion, for example:
 - Making `PartialEq`, `Ord`, or `Hash` panic.
 - Using [`serde` features that `bitcode` does not support](https://github.com/SoftbearStudios/bitcode/wiki/Serde#unsupported-features).
-- Running out of memory, assuming the allocator doesn't simply abort the process
+- Running out of memory, assuming the allocator doesn't simply abort the process.
 
 ### Undefined behavior
 
