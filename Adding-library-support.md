@@ -4,7 +4,7 @@ This document outlines the process for adding support for 3rd party crates, such
 
 ## Process
 
-1. Find a library you want `bitcode` to have support for.
+1. Find a library you want `bitcode` to have support for (more than `#[bitcode(with_serde)]`, which is going to be reimplemented soon).
 2. If the library only supports `serde` or no encoding crates at all, skip to step 6.
 3. If `#[derive(Encode, Decode)]` is bad, skip to step 6.
    - It may be bad for speed, because it's possible that the internal structure of a 3rd party type doesn't align with [`bitcode` principles](https://github.com/SoftbearStudios/bitcode/wiki/Optimization-principles).
