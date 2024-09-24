@@ -33,7 +33,7 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 ### Memory leaks
 
-`bitcode` should not leak memory, except in the case of a panic.
+`bitcode` should not leak memory, except in the case of [panics](#panics).
 
 ### Non-termination
 
