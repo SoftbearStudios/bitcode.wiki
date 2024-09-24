@@ -1,0 +1,2 @@
+## Tuple vs. Array
+If you have multiple values of the same type, and plan to compress the encoded data, decide how semantically similar the values are. If they are similar, use an array. For example, to store two prices, use `prices: [u32; 2]`. This reduces overhead and improves compression in case of duplicates. If they are different, use a tuple or `struct`, to allow them to be compressed separately. For example, to store a price and a quantity, use `(u32, u32)` or `struct Item { price: u32, quantity: u32 }`.
