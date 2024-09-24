@@ -15,7 +15,7 @@
 
 While `bitcode` does [intentionally invoke undefined behavior](https://github.com/SoftbearStudios/bitcode/blob/195318d25fbf7b84ef08bbe064a56eb35f370e22/src/derive/vec.rs#L70) on certain architectures, it is for measurable performance benefit and precautions have been taken to make it safe (in the colloquial sense). We're looking into replacing it with assembly or waiting until Rust adds a new intrinsic.
 
-### Out of Memory
+### Excessive allocations
 
 `bitcode` avoids allocating memory without consuming part of the input, so the total memory used is proportional to the input size. Consider imposing a size limit on messages before decoding.
 
