@@ -13,7 +13,7 @@
 
 `bitcode` should not trigger vulnerable undefined behavior, regardless of the usage of the public API, the input, the OS, or the architecture.
 
-While `bitcode` does [intentionally invoke undefined behavior](https://github.com/SoftbearStudios/bitcode/blob/195318d25fbf7b84ef08bbe064a56eb35f370e22/src/derive/vec.rs#L70) on certain architectures, it is for measurable performance benefit and precautions have been taken to make it safe (in the colloquial sense). We're looking into replacing it with assembly or waiting until Rust adds a new intrinsic.
+While `bitcode` does [intentionally invoke undefined behavior](https://github.com/SoftbearStudios/bitcode/blob/195318d25fbf7b84ef08bbe064a56eb35f370e22/src/derive/vec.rs#L70) in `release` mode on certain architectures, it is for measurable performance benefit and precautions have been taken to make it safe (in the colloquial sense). We're looking into replacing it with assembly or waiting until Rust adds a new intrinsic.
 
 ### Excessive allocations
 
