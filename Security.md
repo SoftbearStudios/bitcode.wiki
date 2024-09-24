@@ -9,7 +9,7 @@
 - Using [`serde` features that `bitcode` does not support](https://github.com/SoftbearStudios/bitcode/wiki/Serde#unsupported-features).
 - Running out of memory, assuming the allocator doesn't simply abort the process
 
-### Undefined Behavior
+### Undefined behavior
 
 `bitcode` should not trigger vulnerable undefined behavior, regardless of the usage of the public API, the input, the OS, or the architecture.
 
