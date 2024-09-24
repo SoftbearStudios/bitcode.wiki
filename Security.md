@@ -2,20 +2,20 @@
 
 `bitcode` is designed to decode arbitrary, possibly corrupt or malicious, input without misbehaving.
 
-## Panics
+### Panics
 
 `bitcode` should only panic due to programmer error or resource exhaustion, for example:
 - Making `PartialEq` or `Ord` panic.
 - Using [`serde` features that `bitcode` does not support](https://github.com/SoftbearStudios/bitcode/wiki/Serde#unsupported-features).
 - Running out of memory, assuming the allocator doesn't simply abort the process
 
-## Undefined Behavior
+### Undefined Behavior
 
 `bitcode` should not trigger exploitable undefined behavior, regardless of the input, OS, or architecture.
 
 While `bitcode` does [intentionally invoke undefined behavior](https://github.com/SoftbearStudios/bitcode/blob/195318d25fbf7b84ef08bbe064a56eb35f370e22/src/derive/vec.rs#L70) on certain architectures, it is for measurable performance benefit and precautions have been taken to make it safe (in the colloquial sense). We're looking into replacing it with assembly or waiting until Rust adds a new intrinsic.
 
-## Out of Memory
+### Out of Memory
 
 `bitcode` avoids allocating memory without consuming part of the input, so the total memory used is proportional to the input size. Consider imposing a size limit on messages before decoding.
 
@@ -31,9 +31,13 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 `bitcode` does not handle allocation errors that do occur.
 
-## Non-termination
+### Non-termination
 
 `bitcode` functions should always terminate, provided `PartialEq`, `Ord`, etc. terminate
+
+## Fuzzing
+
+`bitcode` has [a fuzzer](https://github.com/SoftbearStudios/bitcode/blob/main/fuzz/fuzz_targets/fuzz.rs) that runs in CI.
 
 ## Reporting vulnerabilities
 
