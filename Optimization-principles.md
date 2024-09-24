@@ -1,6 +1,6 @@
 ## Introduction
 
-This page is intended for `bitcode` users (version `0.6.0`), and does not concern how `bitcode` itself is internally optimized.
+This page is intended for `bitcode` users (version `0.6` and above), and does not concern how `bitcode` itself is internally optimized.
 
 ## Tuple vs. Array
 
