@@ -33,7 +33,7 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 ### Memory leaks
 
-`bitcode` should not leak memory, except in the case of very specific panics (`bitcode::Decode` is optimized by decoding in place, meaning that a panic from `PartialEq`, `Ord`, `Hash` can fail to drop certain allocations).
+`bitcode` should not leak memory, except in the case of very specific panics (`bitcode::Decode` is optimized by decoding in place, meaning that a panic from `PartialEq`, `Ord`, or `Hash` can fail to drop certain allocations).
 
 ### Non-termination
 
