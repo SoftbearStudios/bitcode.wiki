@@ -12,4 +12,4 @@ slightly larger output, and (by extension) is not compatible with the native
 ## Compatibility notes
 - The `serde` version omits the `flowinfo` and `scope_id` fields of `std::net::SocketAddrV6`, but the `derive` version
 keeps them.
-- The `serde` version supports recursive types, but the `derive` version does not.
+- The `serde` version supports recursive types, but the `derive` version (as of version `0.6`) does not.
