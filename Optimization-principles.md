@@ -12,7 +12,7 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## `serde`
 
-`Encode` and `Decode` are faster and smaller than `Serialize` and `Deserialize`, respectively.
+`Encode` and `Decode` are faster than `Serialize` and `Deserialize`, respectively. `Encode` produces a smaller output than `Serialize`.
 
 ## Overhead
 
