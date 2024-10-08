@@ -10,6 +10,10 @@ If you have multiple values of the same type, and plan to compress the encoded d
 
 Be aware that `u128` and `i128` generally result in poor codegen, so avoid converting things that happen to be 16 bytes into them for encoding purposes. You can use `[u8; 16]` instead.
 
+## Compression
+
+`bitcode` is relatively compressible, both in terms of compression ratio and compression speed. Recommended algorithms are Deflate, LZ4, and Zstd. If you think compression would be too expensive, try using a lower compression level.
+
 ## `serde`
 
 `Encode` and `Decode` are faster than `Serialize` and `Deserialize`, respectively. `Encode` produces a smaller output than `Serialize`. [Learn more](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
