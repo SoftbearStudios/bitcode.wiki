@@ -12,4 +12,4 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## Overhead
 
-`bitcode` has high CPU overhead relative to other formats. If you [only encode a single `struct`](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde), you may be disappointed by the performance. However, as the number and complexity of things being encoded grows, [`bitcode` may become the faster option](https://david.kolo.ski/rust_serialization_benchmark/).
+`bitcode` has high CPU overhead relative to other formats. If you [only encode a single `struct`](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde), you may be disappointed by the performance. However, as the number and complexity of things being encoded grows, [`bitcode` may become the faster option](https://github.com/djkoloski/rust_serialization_benchmark).
