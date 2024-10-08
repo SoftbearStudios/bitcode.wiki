@@ -10,6 +10,10 @@ If you have multiple values of the same type, and plan to compress the encoded d
 
 Be aware that `u128` and `i128` generally result in poor codegen, so avoid converting things that happen to be 16 bytes into them for encoding purposes. You can use `[u8; 16]` instead.
 
+## `serde`
+
+`Encode` and `Decode` are faster and smaller than `Serialize` and `Deserialize`, respectively.
+
 ## Overhead
 
 `bitcode` has high CPU overhead relative to other formats. If you only encode a single `struct`, you [may be disappointed by the performance](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde). However, as the number and complexity of things being encoded grows, [`bitcode` may become the faster option](https://github.com/djkoloski/rust_serialization_benchmark).
