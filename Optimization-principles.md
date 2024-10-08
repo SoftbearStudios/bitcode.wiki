@@ -9,3 +9,7 @@ If you have multiple values of the same type, and plan to compress the encoded d
 ## `u128` and `i128`
 
 Be aware that `u128` and `i128` generally result in poor codegen, so avoid converting things that happen to be 16 bytes into them for encoding purposes. You can use `[u8; 16]` instead.
+
+## Overhead
+
+`bitcode` has relatively high CPU overhead compared to other formats. If you [only serialize a single `struct`](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde), you may be disappointed by the performance. However, as the number of things being encoded grows, [`bitcode` may become the faster option](https://david.kolo.ski/rust_serialization_benchmark/).
