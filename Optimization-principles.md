@@ -20,7 +20,7 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## `bitcode::Buffer`
 
-You can reduce allocations by using a `bitcode::Buffer` for `encode` and `decode`. If you don't have a convenient place to store it, consider a thread local:
+You can reduce allocations by using a `bitcode::Buffer` for `encode` and `decode`. If you don't have a convenient place to store it, consider a thread-local:
 ```rust
 // prelude.rs
 
