@@ -18,6 +18,30 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 `Encode` and `Decode` are faster than `Serialize` and `Deserialize`, respectively. `Encode` produces a smaller output than `Serialize`. [Learn more](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
 
+## `bitcode::Buffer`
+
+You can reduce allocations by using a `bitcode::Buffer` for `encode` and `decode`. If you don't have a convenient place to store it, consider a thread local:
+```rust
+// prelude.rs
+
+pub mod bitcode {
+    pub use bitcode::*;
+
+    thread_local! {
+        static BUFFER: std::cell::RefCell<bitcode::Buffer> = Default::default();
+    }
+
+    pub fn encode<T: Encode + ?Sized>(t: &T) -> Vec<u8> {
+        BUFFER.with(|b| b.borrow_mut().encode(t).to_owned())
+    }
+
+    pub fn decode<'a, T: Decode<'a> + ?Sized>(bytes: &'a [u8]) -> Result<T, Error> {
+        BUFFER.with(|b| b.borrow_mut().decode(bytes))
+    }
+}
+pub use self::bitcode::{Decode, DecodeOwned, Encode};
+```
+
 ## Overhead
 
 `bitcode` has high CPU overhead relative to other formats. If you only encode a single `struct`, you [may be disappointed by the performance](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde). However, as the number and complexity of things being encoded grows, [`bitcode` may become the faster option](https://github.com/djkoloski/rust_serialization_benchmark).
