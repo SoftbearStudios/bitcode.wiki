@@ -5,8 +5,9 @@ slightly larger output, and (by extension) is not compatible with the native
 `bitcode::{Encode, Decode}`.
 
 ## Unsupported features
+`bitcode` isn't self-describing, so it doesn't support `serde` features that rely on self-description:
 - `enum`'s with `#[serde(untagged)]`.
-- Fields with `#[serde(skip_serializing_if = ...)]`, `#[serde(default)]`, etc. (features that require self-describing formats)
+- Fields with `#[serde(skip_serializing_if = ...)]`, `#[serde(default)]`, etc.
 - Types like `serde_json::Value`, which internally serialize different types (numbers, arrays, etc.) without a normal enum discriminant.
 
 ## Compatibility notes
