@@ -37,7 +37,7 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 ### Non-termination
 
-`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, or `Hash` terminate
+`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, and `Hash` terminate.
 
 ## Fuzzing
 
