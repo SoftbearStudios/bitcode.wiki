@@ -37,7 +37,7 @@ In this case, an small input buffer could contain many instances of `Message::Sm
 
 ### Non-termination
 
-`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, and `Hash` terminate.
+`bitcode` functions should always terminate, provided `PartialEq`, `Ord`, and `Hash` terminate. To guard against practically non-terminating decoding of ZST's, at most `65536` may be decoded to a single collection (this does not apply to `serde`).
 
 ## Fuzzing
 
