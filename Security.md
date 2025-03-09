@@ -17,9 +17,9 @@ While `bitcode` does [intentionally invoke undefined behavior](https://github.co
 
 ### Excessive allocations
 
-`bitcode` avoids allocating memory without consuming part of the input, so the total memory used is proportional to the input size. Consider imposing a size limit on messages before decoding.
+`bitcode` avoids allocating memory without consuming part of the input, so the total memory used is proportional\* to the input size. Consider imposing a size limit on messages before decoding.
 
-However, you need to avoid `enum`'s with variants of very unbalanced sizes:
+\*To keep the constant of proportionality under control, you need to avoid `enum`'s with variants of very unbalanced sizes:
 ```rust
 #[derive(Decode)]
 enum Message {
