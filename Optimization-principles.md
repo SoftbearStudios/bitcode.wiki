@@ -41,7 +41,7 @@ pub mod bitcode {
 
 ## Cyclic data structures
 
-Cyclic data structures are not currently supported by `bitcode::{Encode, Decode}`. You can try either `bitcode@0.5` or the `serde` version of `bitcode`.
+Cyclic data structures are not currently supported by `bitcode::{encode, decode}`. You can try either `bitcode@0.5` or `bitcode::{serialize, deserialize}`.
 
 ## Overhead
 
