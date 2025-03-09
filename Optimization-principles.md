@@ -39,6 +39,10 @@ pub mod bitcode {
 }
 ```
 
+## Cyclic data structures
+
+Cyclic data structures are not currently supported by `bitcode::{Encode, Decode}`. You can try either `bitcode@0.5` or the `serde` version of `bitcode`.
+
 ## Overhead
 
 `bitcode` has high CPU overhead relative to other formats. If you only encode a single `struct`, you [may be disappointed by the performance](https://www.normansoven.com/post/bitcode-deserialize-is-slower-than-rmp-serde-and-bincode-133-serde). However, as the number and complexity of things being encoded grows, [`bitcode` may become the faster option](https://github.com/djkoloski/rust_serialization_benchmark).
