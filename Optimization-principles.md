@@ -16,7 +16,19 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## `serde`
 
-`Encode` and `Decode` are faster than `Serialize` and `Deserialize`, respectively. `Encode` produces a smaller output than `Serialize`. [Learn more](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
+`Encode` and `Decode` are 80% and 40-600% faster than `Serialize` and `Deserialize`, respectively. `Encode` produces a slightly smaller output than `Serialize`. [Learn more](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
+
+```
+$ cargo bench
+test benches::bench_bincode_deserialize                     ... bench:     165,879.27 ns/iter (+/- 70,735.18)
+test benches::bench_bincode_serialize                       ... bench:      27,521.81 ns/iter (+/- 7,817.16)
+test benches::bench_bitcode_decode                          ... bench:     118,803.87 ns/iter (+/- 45,036.70)
+test benches::bench_bitcode_encode                          ... bench:      13,425.66 ns/iter (+/- 3,113.56)
+test benches_borrowed::bench_bincode_deserialize            ... bench:      74,618.75 ns/iter (+/- 16,586.36)
+test benches_borrowed::bench_bincode_serialize              ... bench:      22,757.64 ns/iter (+/- 7,386.68)
+test benches_borrowed::bench_bitcode_decode                 ... bench:      12,218.87 ns/iter (+/- 1,588.41)
+test benches_borrowed::bench_bitcode_encode                 ... bench:      12,935.48 ns/iter (+/- 1,172.06)
+```
 
 ## `bitcode::Buffer`
 
