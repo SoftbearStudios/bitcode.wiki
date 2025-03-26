@@ -19,7 +19,7 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 `Encode` is roughly 1.7-2.5x faster than `Serialize`. `Decode` is roughly 1.2-3x faster than `Deserialize`, with the higher speedups when data can be borrowed without allocation overhead. `Encode` produces a slightly smaller output than `Serialize`. [Learn more about which `serde` features are supported](https://github.com/SoftbearStudios/bitcode/wiki/Serde). If you are sending very small messages, there are [overheads](https://github.com/SoftbearStudios/bitcode/wiki/Optimization-principles#overhead), so do you own benchmarks!
 
 ```
-$ cargo bench --features serde | grep bench_bitcode_
+$ cargo bench --features serde -- bench_bitcode_
 test benches::bench_bitcode_decode                          ... bench:     140,563.29 ns/iter (+/- 41,706.00)
 test benches::bench_bitcode_deserialize                     ... bench:     165,962.27 ns/iter (+/- 58,681.95)
 test benches::bench_bitcode_encode                          ... bench:      12,673.56 ns/iter (+/- 2,721.08)
