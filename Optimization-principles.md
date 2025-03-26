@@ -16,7 +16,7 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## `serde`
 
-`Encode` is roughly 1.8x faster than `Serialize`. `Decode` is roughly 1.4-6x faster than `Deserialize`, with the higher speedups when data can be borrowed without allocation overhead. `Encode` produces a slightly smaller output than `Serialize`. [Learn more](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
+`Encode` is roughly 1.8x faster than `Serialize`. `Decode` is roughly 1.4-6x faster than `Deserialize`, with the higher speedups when data can be borrowed without allocation overhead. `Encode` produces a slightly smaller output than `Serialize`. [Learn more about which `serde` features are supported](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
 
 ```
 $ cargo bench
