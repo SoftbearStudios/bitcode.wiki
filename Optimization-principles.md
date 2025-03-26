@@ -16,18 +16,18 @@ Be aware that `u128` and `i128` generally result in poor codegen, so avoid conve
 
 ## `serde`
 
-`Encode` is roughly 1.8x faster than `Serialize`. `Decode` is roughly 1.4-6x faster than `Deserialize`, with the higher speedups when data can be borrowed without allocation overhead. `Encode` produces a slightly smaller output than `Serialize`. [Learn more about which `serde` features are supported](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
+`Encode` is roughly 1.7-2.5x faster than `Serialize`. `Decode` is roughly 1.2-3x faster than `Deserialize`, with the higher speedups when data can be borrowed without allocation overhead. `Encode` produces a slightly smaller output than `Serialize`. [Learn more about which `serde` features are supported](https://github.com/SoftbearStudios/bitcode/wiki/Serde).
 
 ```
 $ cargo bench
-test benches::bench_bincode_deserialize                     ... bench:     165,879.27 ns/iter (+/- 70,735.18)
-test benches::bench_bincode_serialize                       ... bench:      27,521.81 ns/iter (+/- 7,817.16)
-test benches::bench_bitcode_decode                          ... bench:     118,803.87 ns/iter (+/- 45,036.70)
-test benches::bench_bitcode_encode                          ... bench:      13,425.66 ns/iter (+/- 3,113.56)
-test benches_borrowed::bench_bincode_deserialize            ... bench:      74,618.75 ns/iter (+/- 16,586.36)
-test benches_borrowed::bench_bincode_serialize              ... bench:      22,757.64 ns/iter (+/- 7,386.68)
-test benches_borrowed::bench_bitcode_decode                 ... bench:      12,218.87 ns/iter (+/- 1,588.41)
-test benches_borrowed::bench_bitcode_encode                 ... bench:      12,935.48 ns/iter (+/- 1,172.06)
+test benches::bench_bitcode_decode                          ... bench:     140,563.29 ns/iter (+/- 41,706.00)
+test benches::bench_bitcode_deserialize                     ... bench:     165,962.27 ns/iter (+/- 58,681.95)
+test benches::bench_bitcode_encode                          ... bench:      12,673.56 ns/iter (+/- 2,721.08)
+test benches::bench_bitcode_serialize                       ... bench:      30,037.40 ns/iter (+/- 7,010.84)
+test benches_borrowed::bench_bitcode_decode                 ... bench:      12,055.90 ns/iter (+/- 287.76)
+test benches_borrowed::bench_bitcode_deserialize            ... bench:      37,677.21 ns/iter (+/- 2,219.40)
+test benches_borrowed::bench_bitcode_encode                 ... bench:      12,696.11 ns/iter (+/- 585.97)
+test benches_borrowed::bench_bitcode_serialize              ... bench:      31,230.52 ns/iter (+/- 11,019.28)
 ```
 
 ## `bitcode::Buffer`
