@@ -39,6 +39,13 @@ struct Spooky<A> {
     #[bitcode(bound_type = "MyPhantomData<A>")]
     field: MyPhantomData<A>,
 }
+
+// Thanks to the attribute, it is now possible to use `Spooky`
+// with a type that doesn't implement `Encode` or `Decode`.
+pub struct NoEncodeDecode;
+let _ = bitcode::encode(&Spooky{
+    field: MyPhantomData::<NoEncodeDecode>(Default::default()),
+});
 ```
 
 ## `#[bitcode(crate = "...")]`
