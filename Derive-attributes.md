@@ -35,7 +35,8 @@ pub struct MyPhantomData<A>(std::marker::PhantomData<A>);
 
 #[derive(Encode, Decode)]
 struct Spooky<A> {
-    // Bound will be `MyPhantomData<A>: Encode + Decode` instead of `A: Encode + Decode`.
+    // Bound will be `MyPhantomData<A>: Encode + Decode`
+    // instead of `A: Encode + Decode`.
     #[bitcode(bound_type = "MyPhantomData<A>")]
     field: MyPhantomData<A>,
 }
