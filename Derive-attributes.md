@@ -13,14 +13,31 @@ struct Image {
 }
 ```
 
+## `#[bitcode(bound_type = "...")]`
+
+By default, `#[derive(Encode, Decode)]` will create a `T: Encode + Decode` bound for any type `T` mentioned by an item field.
+
+You can use this attribute to override that behavior.
+
+```rust
+#[derive(Encode, Decode)]
+pub struct MyPhantomData<A>(std::marker::PhantomData<A>);
+
+#[derive(Encode, Decode)]
+struct Spooky<A> {
+    #[bitcode(bound_type = "MyPhantomData<A>")]
+    field: MyPhantomData<A>,
+}
+```
+
 ## `#[bitcode(crate = "...")]`
 
-```
+```toml
 # Cargo.toml
 bitcode_renamed = { package = "bitcode", version = "0.6" }
 ```
 
-```
+```rust
 // main.rs
 #[derive(bitcode_renamed::Encode)]
 #[bitcode(crate = "bitcode_renamed")]
