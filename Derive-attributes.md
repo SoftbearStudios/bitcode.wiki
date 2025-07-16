@@ -8,8 +8,18 @@ Use this attribute to skip encoding a particular field, and to use a `Default` v
 #[derive(Encode, Decode)]
 struct Image {
     bytes: Vec<u8>,
+    // Will be empty when decoded.
     #[bitcode(skip)]
     thumbnail_cache: Vec<u8>,
+}
+
+impl Image {
+    fn thumbnail(&mut self) -> &[u8] {
+        if self.thumbnail_cache.is_empty() {
+            self.thumbnail_cache = generate_thumbnail(&self.bytes);
+        }
+        &self.thumbnail_cache
+    }
 }
 ```
 
