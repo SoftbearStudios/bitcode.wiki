@@ -29,6 +29,10 @@ enum Message {
 ```
 In this case, an small input buffer could contain many instances of `Message::Smol`, each of which would need to allocate 1GB, the size of `Message`.
 
+Niche exceptinos:
+- A `struct` with `#[bitcode(skip)]` on all positive-sized fields
+- A `struct` wrapping ZST's with attributes (e.g. `align`) to make it occupy space in RAM
+
 `bitcode` does not handle allocation errors that do occur.
 
 ### Memory leaks
