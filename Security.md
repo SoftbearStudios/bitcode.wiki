@@ -17,9 +17,11 @@ While `bitcode` does [intentionally invoke undefined behavior](https://github.co
 
 ### Excessive allocations
 
-`bitcode` avoids allocating memory without consuming part of the input, so the total memory used is proportional\* to the input size. Consider imposing a size limit on messages before decoding.
+`bitcode` avoids allocating memory without consuming part of the input\*, so the total memory used is proportional\*\* to the input size. Consider imposing a size limit on messages before decoding.
 
-\*To keep the constant of proportionality under control, you need to avoid `enum`'s with variants of very unbalanced sizes:
+\*Except for a `struct` with `#[bitcode(skip)]` on all positive-sized fields.
+
+\*\*To keep the constant of proportionality under control, you need to avoid `enum`'s with variants of very unbalanced sizes:
 ```rust
 #[derive(Decode)]
 enum Message {
@@ -29,7 +31,7 @@ enum Message {
 ```
 In this case, an small input buffer could contain many instances of `Message::Smol`, each of which would need to allocate 1GB, the size of `Message`.
 
-Niche exceptions: A `struct` with `#[bitcode(skip)]` on all positive-sized fields.
+Niche exceptions: 
 
 `bitcode` does not handle allocation errors that do occur.
 
