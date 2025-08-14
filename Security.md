@@ -31,8 +31,6 @@ enum Message {
 ```
 In this case, an small input buffer could contain many instances of `Message::Smol`, each of which would need to allocate 1GB, the size of `Message`.
 
-Niche exceptions: 
-
 `bitcode` does not handle allocation errors that do occur.
 
 ### Memory leaks
