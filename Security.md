@@ -19,7 +19,7 @@ While `bitcode` does [intentionally invoke undefined behavior](https://github.co
 
 `bitcode` avoids allocating memory without consuming part of the input\*, so the total memory used is proportional\*\* to the input size. Consider imposing a size limit on messages before decoding.
 
-\*Except for a `struct` with `#[bitcode(skip)]` on all positive-sized fields.
+\*Except for a positive-sized `struct` with `#[bitcode(skip)]` on all positive-sized fields.
 
 \*\*To keep the constant of proportionality under control, you need to avoid `enum`'s with variants of very unbalanced sizes:
 ```rust
