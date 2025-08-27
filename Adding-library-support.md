@@ -18,6 +18,7 @@ This document outlines the process for adding support for 3rd party crates, such
    - We will attempt to optimize it as much as possible for size and speed.
    - If the library is not very popular (e.g. relative to already-supported libraries), we might put the PR on hold.
    - If the PR requires too much additional `unsafe` code, we might put the PR on hold.
+   - It's a good sign if a PR gets support (comments/reactions) from other developers
 9. If all goes well, we will merge the PR it into `bitcode`.
 
 
