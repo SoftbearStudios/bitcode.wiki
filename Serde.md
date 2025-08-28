@@ -10,6 +10,8 @@ slightly larger output, and (by extension) is not compatible with the native
 - Fields with `#[serde(skip_serializing_if = ...)]`, `#[serde(default)]`, etc.
 - Types like `serde_json::Value`, which internally serialize different types (numbers, arrays, etc.) without a normal enum discriminant.
 
+The `serde` version of `bitcode` only supports up to 256 variants per enum.
+
 ## Compatibility notes
 - The `serde` version omits the `flowinfo` and `scope_id` fields of `std::net::SocketAddrV6`, but the `derive` version
 keeps them.
